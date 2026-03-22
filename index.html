@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Merlin's — We Create Fashion</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --purple:    #9b5de5;
+    --violet:    #7b2ff7;
+    --sky:       #00b4d8;
+    --grad:      linear-gradient(135deg, #00b4d8 0%, #9b5de5 50%, #7b2ff7 100%);
+    --grad-soft: linear-gradient(135deg, rgba(0,180,216,.12) 0%, rgba(155,93,229,.12) 100%);
+    --white:     #ffffff;
+    --off:       #f8f5ff;
+    --text:      #1a1028;
+    --mid:       #6b5f7a;
+    --light:     #b0a4c0;
+    --border:    rgba(155,93,229,.18);
+    --card-bg:   #ffffff;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--off);
+    font-family: 'Nunito', sans-serif;
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--off); }
+  ::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 10px; }
+
+  /* ─── HEADER ─── */
+  header {
+    position: sticky; top: 0; z-index: 200;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    max-width: 1320px; margin: 0 auto;
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+
+  /* ─── LOGO ─── */
+  .logo { display: flex; align-items: center; gap: 0.6rem; cursor: pointer; }
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: var(--grad);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; color: white; font-weight: 700;
+    box-shadow: 0 4px 16px rgba(123,47,247,.35);
+  }
+  .logo-text { display: flex; flex-direction: column; line-height: 1; }
+  .logo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem; font-weight: 700;
+    background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: 0.01em;
+  }
+  .logo-tag {
+    font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--light); font-weight: 600;
+  }
+
+  /* ─── NAV ─── */
+  nav { display: flex; gap: 0.1rem; }
+  nav button {
+    background: none; border: none; cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-size: 0.8rem;
+    font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--mid); padding: 0.45rem 1rem; border-radius: 8px;
+    transition: all 0.2s; position: relative;
+  }
+  nav button:hover { color: var(--purple); background: rgba(155,93,229,.08); }
+  nav button.active { color: var(--violet); background: rgba(155,93,229,.1); }
+  nav button.active::after {
+    content: ''; position: absolute; bottom: -1px; left: 20%; right: 20%;
+    height: 2px; background: var(--grad); border-radius: 2px;
+  }
+
+  .cart-btn {
+    background: var(--grad); color: white; border: none; cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 0.07em; text-transform: uppercase;
+    padding: 0.55rem 1.4rem; border-radius: 30px;
+    box-shadow: 0 4px 16px rgba(123,47,247,.3);
+    transition: all 0.2s;
+  }
+  .cart-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(123,47,247,.4); }
+
+  /* ─── PAGES ─── */
+  .page { display: none; animation: fadeIn 0.4s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ─── HERO ─── */
+  .hero {
+    max-width: 1320px; margin: 0 auto; padding: 3rem 2rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+    min-height: 86vh;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(155,93,229,.1); border: 1px solid var(--border);
+    border-radius: 30px; padding: 0.35rem 1rem; margin-bottom: 1.5rem;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--purple);
+  }
+  .hero-badge span { width: 7px; height: 7px; background: var(--purple); border-radius: 50%; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.3)} }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 4.5vw, 4rem);
+    font-weight: 700; line-height: 1.15; margin-bottom: 1.2rem;
+  }
+  .hero h1 .grad-text {
+    background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-p {
+    font-size: 1rem; line-height: 1.8; color: var(--mid);
+    max-width: 420px; margin-bottom: 2.2rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+  .btn-grad {
+    background: var(--grad); color: white; border: none; cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-size: 0.82rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.85rem 2rem; border-radius: 30px;
+    box-shadow: 0 6px 20px rgba(123,47,247,.35); transition: all 0.2s;
+  }
+  .btn-grad:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(123,47,247,.45); }
+  .btn-ghost {
+    background: none; border: 2px solid var(--border); color: var(--text); cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-size: 0.82rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.83rem 2rem; border-radius: 30px; transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--purple); color: var(--purple); }
+
+  .hero-trust { display: flex; gap: 2rem; }
+  .trust-item .t-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700;
+    background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .trust-item .t-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--light); font-weight: 600; margin-top: 2px; }
+
+  /* hero visual */
+  .hero-visual { position: relative; display: flex; align-items: center; justify-content: center; }
+  .hero-glow {
+    position: absolute; width: 420px; height: 420px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(155,93,229,.25) 0%, transparent 70%);
+    filter: blur(40px);
+  }
+  .hero-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; position: relative; z-index: 1; }
+  .hero-pcard {
+    border-radius: 16px; overflow: hidden; cursor: pointer;
+    aspect-ratio: 3/4; display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; position: relative;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    transition: transform 0.3s;
+  }
+  .hero-pcard:nth-child(1) { margin-top: 2.5rem; }
+  .hero-pcard:nth-child(2) { margin-top: -2.5rem; }
+  .hero-pcard:hover { transform: scale(1.03) rotate(-1deg); }
+  .hero-pcard-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(26,16,40,.75) 0%, transparent 100%);
+    color: white; font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 1rem 0.9rem 0.9rem;
+  }
+
+  /* ─── SECTION HEAD ─── */
+  .sec-head {
+    max-width: 1320px; margin: 0 auto; padding: 2.5rem 2rem 1.5rem;
+    display: flex; align-items: baseline; justify-content: space-between;
+    border-top: 1px solid var(--border);
+  }
+  .sec-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem; font-weight: 700; color: var(--text);
+  }
+  .sec-title .g { background: var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .sec-sub { font-size: 0.75rem; color: var(--light); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* ─── FILTER CHIPS ─── */
+  .filter-bar {
+    max-width: 1320px; margin: 0 auto; padding: 0 2rem 1.5rem;
+    display: flex; gap: 0.6rem; flex-wrap: wrap;
+  }
+  .chip {
+    background: white; border: 1.5px solid var(--border); cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-size: 0.75rem; font-weight: 700;
+    color: var(--mid); padding: 0.38rem 1.1rem; border-radius: 30px;
+    letter-spacing: 0.05em; transition: all 0.18s;
+  }
+  .chip:hover { border-color: var(--purple); color: var(--purple); }
+  .chip.active { background: var(--grad); color: white; border-color: transparent; box-shadow: 0 4px 14px rgba(123,47,247,.28); }
+
+  /* ─── PRODUCT GRID ─── */
+  .pgrid {
+    max-width: 1320px; margin: 0 auto; padding: 0 2rem 4rem;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+    gap: 1.4rem;
+  }
+
+  .pcard {
+    background: white; border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--border); cursor: pointer;
+    transition: all 0.25s; position: relative;
+  }
+  .pcard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 48px rgba(123,47,247,.16);
+    border-color: rgba(155,93,229,.35);
+  }
+  .pcard-img {
+    aspect-ratio: 3/4; display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; position: relative; overflow: hidden;
+  }
+  .pcard-emoji { filter: drop-shadow(0 4px 12px rgba(0,0,0,.18)); transition: transform 0.3s; }
+  .pcard:hover .pcard-emoji { transform: scale(1.08); }
+
+  .badge {
+    position: absolute; top: 11px; left: 11px; z-index: 2;
+    font-size: 0.6rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 3px 11px; border-radius: 30px; color: white;
+  }
+  .badge.sale { background: #e63946; }
+  .badge.new  { background: linear-gradient(90deg,#00b4d8,#9b5de5); }
+
+  .pcard-body { padding: 1rem 1.1rem 1.2rem; }
+  .pcard-cat { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--purple); font-weight: 700; margin-bottom: 0.3rem; }
+  .pcard-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; font-weight: 500; color: var(--text);
+    margin-bottom: 0.45rem; line-height: 1.3;
+  }
+  .pcard-dots { display: flex; gap: 5px; margin-bottom: 0.6rem; }
+  .cdot { width: 13px; height: 13px; border-radius: 50%; border: 2px solid white; box-shadow: 0 0 0 1.5px rgba(0,0,0,.14); }
+  .pcard-mat { font-size: 0.73rem; color: var(--light); margin-bottom: 0.8rem; }
+  .pcard-foot { display: flex; align-items: center; justify-content: space-between; }
+  .pcard-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700; color: var(--text);
+  }
+  .pcard-old { font-size: 0.82rem; color: var(--light); text-decoration: line-through; font-weight: 400; margin-right: 0.3rem; }
+  .padd {
+    background: var(--grad); color: white; border: none; cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.07em; text-transform: uppercase;
+    padding: 0.45rem 0.9rem; border-radius: 30px; transition: all 0.2s;
+    box-shadow: 0 3px 10px rgba(123,47,247,.3);
+  }
+  .padd:hover { transform: scale(1.05); }
+
+  /* ─── DETAIL PAGE ─── */
+  .dback { max-width:1320px; margin:0 auto; padding:1.5rem 2rem 0; }
+  .back-btn {
+    background: none; border: none; cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-size: 0.82rem; font-weight: 700;
+    color: var(--mid); display: flex; align-items: center; gap: 0.4rem;
+    padding: 0.45rem 0; transition: color 0.2s; letter-spacing: 0.04em;
+  }
+  .back-btn:hover { color: var(--purple); }
+
+  .dlayout {
+    max-width: 1320px; margin: 0 auto; padding: 1.5rem 2rem 5rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+  }
+  .dmain-img {
+    border-radius: 20px; overflow: hidden; aspect-ratio: 3/4;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9rem; position: relative;
+    border: 1px solid var(--border); background: white;
+    box-shadow: 0 12px 40px rgba(123,47,247,.1);
+  }
+  .dcat { font-size: 0.67rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--purple); font-weight: 800; margin-bottom: 0.7rem; }
+  .dname {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 2.8vw, 2.4rem); font-weight: 700;
+    line-height: 1.2; margin-bottom: 1rem;
+  }
+  .dprice-row {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1.2rem 0; margin-bottom: 1.2rem;
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  }
+  .dprice { font-family:'Playfair Display',serif; font-size:2rem; font-weight:700; background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .dold { font-size:1rem; color:var(--light); text-decoration:line-through; }
+  .dsave { font-size:0.73rem; color:#00a878; font-weight:800; background:rgba(0,168,120,.1); padding:3px 11px; border-radius:30px; }
+  .ddesc { font-size:0.92rem; line-height:1.85; color:var(--mid); margin-bottom:1.8rem; }
+
+  .spec-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.9rem; margin-bottom:1.8rem; }
+  .spec-box { background:var(--off); border:1px solid var(--border); border-radius:10px; padding:0.85rem 1rem; }
+  .spec-lbl { font-size:0.62rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--light); font-weight:700; margin-bottom:0.3rem; }
+  .spec-val { font-size:0.86rem; font-weight:600; color:var(--text); }
+
+  .opt-label { font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--mid); font-weight:800; margin-bottom:0.65rem; }
+  .color-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:1.5rem; }
+  .copt { width:30px; height:30px; border-radius:50%; cursor:pointer; border:3px solid white; box-shadow:0 0 0 1.5px rgba(0,0,0,.16); transition:box-shadow 0.18s; }
+  .copt.sel { box-shadow:0 0 0 2.5px var(--violet); }
+  .size-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:2rem; }
+  .szbtn {
+    background:white; border:1.5px solid var(--border); color:var(--text); cursor:pointer;
+    font-family:'Nunito',sans-serif; font-size:0.78rem; font-weight:700;
+    padding:0.42rem 1rem; border-radius:8px; transition:all 0.15s;
+  }
+  .szbtn:hover { border-color:var(--purple); color:var(--purple); }
+  .szbtn.sel { background:var(--grad); color:white; border-color:transparent; }
+
+  .d-add-btn {
+    width:100%; background:var(--grad); color:white; border:none; cursor:pointer;
+    font-family:'Nunito',sans-serif; font-size:0.85rem; font-weight:800;
+    letter-spacing:0.1em; text-transform:uppercase;
+    padding:1.05rem; border-radius:30px;
+    box-shadow:0 8px 24px rgba(123,47,247,.35); transition:all 0.2s;
+    margin-bottom:1rem;
+  }
+  .d-add-btn:hover { transform:translateY(-2px); box-shadow:0 12px 32px rgba(123,47,247,.45); }
+  .d-wa-btn {
+    width:100%; background:#25d366; color:white; border:none; cursor:pointer;
+    font-family:'Nunito',sans-serif; font-size:0.82rem; font-weight:800;
+    letter-spacing:0.08em; text-transform:uppercase;
+    padding:0.95rem; border-radius:30px; transition:all 0.2s;
+  }
+  .d-wa-btn:hover { background:#1ebe5d; }
+
+  /* ─── ABOUT ─── */
+  .about-wrap { max-width:1100px; margin:0 auto; padding:4rem 2rem; }
+  .about-pill {
+    display:inline-block; background:var(--grad-soft); border:1px solid var(--border);
+    border-radius:30px; padding:0.35rem 1.1rem; font-size:0.68rem;
+    font-weight:800; letter-spacing:0.15em; text-transform:uppercase; color:var(--purple);
+    margin-bottom:1.5rem;
+  }
+  .about-h {
+    font-family:'Playfair Display',serif; font-size:clamp(2rem,3.5vw,3rem);
+    font-weight:700; line-height:1.2; max-width:680px; margin-bottom:3rem;
+  }
+  .about-h .g { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; }
+  .about-txt p { font-size:0.93rem; line-height:1.9; color:var(--mid); margin-bottom:1.2rem; }
+  .about-highlight {
+    background: var(--grad-soft); border-left: 3px solid var(--purple);
+    border-radius: 0 10px 10px 0; padding: 1rem 1.2rem;
+    margin: 1.5rem 0; font-size:0.9rem; color:var(--text); font-weight:600; line-height:1.7;
+  }
+  .vals { display:flex; flex-direction:column; gap:1rem; }
+  .val {
+    background:white; border:1px solid var(--border); border-radius:12px;
+    padding:1.1rem 1.3rem; display:flex; gap:1rem; align-items:flex-start;
+    transition:box-shadow 0.2s;
+  }
+  .val:hover { box-shadow:0 8px 24px rgba(123,47,247,.12); }
+  .val-ico { font-size:1.5rem; }
+  .val-ttl { font-size:0.87rem; font-weight:800; margin-bottom:0.25rem; color:var(--text); }
+  .val-desc { font-size:0.78rem; color:var(--mid); line-height:1.6; }
+
+  /* ─── CONTACT ─── */
+  .contact-wrap { max-width:960px; margin:0 auto; padding:4rem 2rem; }
+  .contact-wrap h2 {
+    font-family:'Playfair Display',serif; font-size:2.4rem; font-weight:700; margin-bottom:0.5rem;
+  }
+  .contact-wrap h2 .g { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .contact-sub { color:var(--mid); margin-bottom:3rem; font-size:0.93rem; line-height:1.7; }
+  .cg { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; }
+  .cinfo { display:flex; flex-direction:column; gap:1.3rem; }
+  .ci { display:flex; gap:1rem; align-items:flex-start; }
+  .ci-ico {
+    width:44px; height:44px; border-radius:12px;
+    background:var(--grad-soft); border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.2rem; flex-shrink:0;
+  }
+  .ci-lbl { font-size:0.65rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--light); font-weight:800; margin-bottom:0.3rem; }
+  .ci-val { font-size:0.9rem; font-weight:600; color:var(--text); line-height:1.5; }
+  .ci-val a { color:var(--purple); text-decoration:none; }
+  .ci-val a:hover { text-decoration:underline; }
+
+  /* WhatsApp CTA */
+  .wa-cta {
+    margin-top:1.5rem; background:var(--grad-soft); border:1px solid var(--border);
+    border-radius:14px; padding:1.4rem;
+  }
+  .wa-cta p { font-size:0.82rem; color:var(--mid); margin-bottom:1rem; line-height:1.6; }
+  .wa-big-btn {
+    width:100%; background:#25d366; color:white; border:none; cursor:pointer;
+    font-family:'Nunito',sans-serif; font-size:0.85rem; font-weight:800;
+    letter-spacing:0.08em; text-transform:uppercase;
+    padding:0.9rem; border-radius:30px; transition:all 0.2s;
+  }
+  .wa-big-btn:hover { background:#1ebe5d; }
+
+  .cform { display:flex; flex-direction:column; gap:1rem; }
+  .ff { display:flex; flex-direction:column; gap:0.4rem; }
+  .ff label { font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--mid); font-weight:800; }
+  .ff input, .ff textarea {
+    background:white; border:1.5px solid var(--border); border-radius:10px;
+    padding:0.7rem 1rem; font-family:'Nunito',sans-serif; font-size:0.9rem;
+    color:var(--text); outline:none; transition:border-color 0.2s; resize:none;
+  }
+  .ff input:focus, .ff textarea:focus { border-color:var(--purple); box-shadow:0 0 0 3px rgba(155,93,229,.12); }
+  .csub {
+    background:var(--grad); color:white; border:none; cursor:pointer;
+    font-family:'Nunito',sans-serif; font-size:0.82rem; font-weight:800;
+    letter-spacing:0.1em; text-transform:uppercase; padding:0.95rem;
+    border-radius:30px; box-shadow:0 6px 20px rgba(123,47,247,.3); transition:all 0.2s;
+  }
+  .csub:hover { transform:translateY(-1px); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background:var(--text); color:rgba(255,255,255,.45);
+    text-align:center; padding:2rem; font-size:0.76rem; letter-spacing:0.07em;
+  }
+  footer strong { color:rgba(255,255,255,.8); }
+  footer .fgrad { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; font-weight:800; }
+
+  /* ─── MOBILE ─── */
+  @media(max-width:768px){
+    .hero { grid-template-columns:1fr; padding:2rem 1.2rem; min-height:auto; gap:2rem; }
+    .hero-visual { order:-1; }
+    .dlayout { grid-template-columns:1fr; gap:2rem; padding:1rem 1.2rem 3rem; }
+    .cg { grid-template-columns:1fr; }
+    .about-grid { grid-template-columns:1fr; }
+    .spec-grid { grid-template-columns:1fr; }
+    nav button { padding:0.4rem 0.65rem; font-size:0.72rem; }
+    .pgrid { padding:0 1.2rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header>
+  <div class="header-inner">
+    <div class="logo" onclick="showPage('home')">
+      <div class="logo-icon">M</div>
+      <div class="logo-text">
+        <span class="logo-name">Merlin's</span>
+        <span class="logo-tag">— We Create Fashion —</span>
+      </div>
+    </div>
+    <nav>
+      <button class="active" onclick="showPage('home',this)">Home</button>
+      <button onclick="showPage('tshirts',this)">T-Shirts</button>
+      <button onclick="showPage('ethnic',this)">Ethnic Wear</button>
+      <button onclick="showPage('jewellery',this)">Jewellery</button>
+      <button onclick="showPage('about',this)">About</button>
+      <button onclick="showPage('contact',this)">Contact</button>
+    </nav>
+    <button class="cart-btn" id="cart-btn">🛍 Cart (0)</button>
+  </div>
+</header>
+
+<!-- ═══ HOME ═══ -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div>
+      <div class="hero-badge"><span></span> New Arrivals — 2025 Collection</div>
+      <h1>Fashion That <span class="grad-text">Speaks</span> Your Language</h1>
+      <p class="hero-p">T-shirts, Indian ethnic wear & artisanal jewellery — handpicked with love by Somdatta & Saranya from Howrah's heart.</p>
+      <div class="hero-btns">
+        <button class="btn-grad" onclick="showPage('ethnic')">Shop Ethnic Wear</button>
+        <button class="btn-ghost" onclick="showPage('tshirts')">Browse T-Shirts</button>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item"><div class="t-num">200+</div><div class="t-label">Products</div></div>
+        <div class="trust-item"><div class="t-num">100%</div><div class="t-label">Authentic</div></div>
+        <div class="trust-item"><div class="t-num">5 ★</div><div class="t-label">Rated</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-glow"></div>
+      <div class="hero-cards">
+        <div class="hero-pcard" style="background:linear-gradient(145deg,#c9a4c0 0%,#7b2ff7 100%)" onclick="showPage('ethnic')">
+          <span style="font-size:5rem;filter:drop-shadow(0 4px 12px rgba(0,0,0,.2))">🥻</span>
+          <div class="hero-pcard-label">Ethnic Wear</div>
+        </div>
+        <div class="hero-pcard" style="background:linear-gradient(145deg,#80d0e8 0%,#00b4d8 100%)" onclick="showPage('jewellery')">
+          <span style="font-size:5rem;filter:drop-shadow(0 4px 12px rgba(0,0,0,.2))">💍</span>
+          <div class="hero-pcard-label">Jewellery</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-head" style="border-top:1px solid var(--border)">
+    <div class="sec-title">Featured <span class="g">Picks</span></div>
+    <div class="sec-sub">Handcurated for you</div>
+  </div>
+  <div class="pgrid" id="featured-grid"></div>
+</div>
+
+<!-- ═══ T-SHIRTS ═══ -->
+<div id="page-tshirts" class="page">
+  <div class="sec-head" style="border-top:none;padding-top:2.5rem">
+    <div class="sec-title">T-<span class="g">Shirts</span></div>
+  </div>
+  <div class="filter-bar">
+    <button class="chip active" onclick="filter('tshirts','all',this)">All</button>
+    <button class="chip" onclick="filter('tshirts','graphic',this)">Graphic</button>
+    <button class="chip" onclick="filter('tshirts','plain',this)">Plain</button>
+    <button class="chip" onclick="filter('tshirts','printed',this)">Printed</button>
+  </div>
+  <div class="pgrid" id="tshirts-grid"></div>
+</div>
+
+<!-- ═══ ETHNIC ═══ -->
+<div id="page-ethnic" class="page">
+  <div class="sec-head" style="border-top:none;padding-top:2.5rem">
+    <div class="sec-title">Ethnic <span class="g">Wear</span></div>
+  </div>
+  <div class="filter-bar">
+    <button class="chip active" onclick="filter('ethnic','all',this)">All</button>
+    <button class="chip" onclick="filter('ethnic','saree',this)">Sarees</button>
+    <button class="chip" onclick="filter('ethnic','kurta',this)">Kurtas</button>
+    <button class="chip" onclick="filter('ethnic','lehenga',this)">Lehengas</button>
+    <button class="chip" onclick="filter('ethnic','salwar',this)">Salwar Suits</button>
+  </div>
+  <div class="pgrid" id="ethnic-grid"></div>
+</div>
+
+<!-- ═══ JEWELLERY ═══ -->
+<div id="page-jewellery" class="page">
+  <div class="sec-head" style="border-top:none;padding-top:2.5rem">
+    <div class="sec-title">Jewellery <span class="g">Collection</span></div>
+  </div>
+  <div class="filter-bar">
+    <button class="chip active" onclick="filter('jewellery','all',this)">All</button>
+    <button class="chip" onclick="filter('jewellery','necklace',this)">Necklaces</button>
+    <button class="chip" onclick="filter('jewellery','earring',this)">Earrings</button>
+    <button class="chip" onclick="filter('jewellery','bangle',this)">Bangles</button>
+  </div>
+  <div class="pgrid" id="jewellery-grid"></div>
+</div>
+
+<!-- ═══ PRODUCT DETAIL ═══ -->
+<div id="page-detail" class="page">
+  <div class="dback">
+    <button class="back-btn" id="back-btn">← Back to collection</button>
+  </div>
+  <div class="dlayout" id="detail-content"></div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<div id="page-about" class="page">
+  <div class="about-wrap">
+    <div class="about-pill">Our Story</div>
+    <div class="about-h">Two dreamers from Howrah, <span class="g">crafting fashion</span> with heart.</div>
+    <div class="about-grid">
+      <div class="about-txt">
+        <p>Merlin's was born from a shared dream between Somdatta Bhattacharya Mukherjee and Saranya Bhattacharya — a husband-and-wife duo united by their love for fashion and Indian craftsmanship.</p>
+        <div class="about-highlight">"We don't just sell clothes. We believe every outfit should make you feel like the best version of yourself." — Somdatta & Saranya</div>
+        <p>From vibrant T-shirts to handwoven ethnic wear and artisanal jewellery, every piece at Merlin's is selected with care. We work closely with artisans and weavers who carry generations of skill in their hands.</p>
+        <p>Based in Howrah, West Bengal, we are proud to serve our community and ship across India with love.</p>
+      </div>
+      <div class="vals">
+        <div class="val"><div class="val-ico">🧵</div><div><div class="val-ttl">Handpicked Quality</div><div class="val-desc">Every product is personally selected for material quality, finish, and style.</div></div></div>
+        <div class="val"><div class="val-ico">💜</div><div><div class="val-ttl">Made with Passion</div><div class="val-desc">Fashion is our calling — this is not just business, it is our art.</div></div></div>
+        <div class="val"><div class="val-ico">🌿</div><div><div class="val-ttl">Artisan-Friendly</div><div class="val-desc">We support local weavers, block printers, and jewellery makers.</div></div></div>
+        <div class="val"><div class="val-ico">🚚</div><div><div class="val-ttl">Pan-India Delivery</div><div class="val-desc">Fast, safe delivery across India. Orders packed with extra care.</div></div></div>
+        <div class="val"><div class="val-ico">💬</div><div><div class="val-ttl">Personal Service</div><div class="val-desc">Call us, WhatsApp us — we are always here for you personally.</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CONTACT ═══ -->
+<div id="page-contact" class="page">
+  <div class="contact-wrap">
+    <h2>Get in <span class="g">Touch</span></h2>
+    <p class="contact-sub">Questions about sizing, custom orders, or bulk enquiries? We'd love to hear from you — call, WhatsApp, or drop a message below.</p>
+    <div class="cg">
+      <div class="cinfo">
+        <div class="ci">
+          <div class="ci-ico">📍</div>
+          <div><div class="ci-lbl">Shop Address</div><div class="ci-val">137/3, Shibpur Road<br>Howrah — 711102<br>West Bengal, India</div></div>
+        </div>
+        <div class="ci">
+          <div class="ci-ico">📞</div>
+          <div>
+            <div class="ci-lbl">Phone / WhatsApp</div>
+            <div class="ci-val">
+              Somdatta: <a href="tel:9007372087">90073 72087</a><br>
+              Saranya: <a href="tel:9007372041">90073 72041</a>
+            </div>
+          </div>
+        </div>
+        <div class="ci">
+          <div class="ci-ico">🕐</div>
+          <div><div class="ci-lbl">Store Hours</div><div class="ci-val">Mon–Sat: 10:00 AM – 8:00 PM<br>Sunday: 11:00 AM – 6:00 PM</div></div>
+        </div>
+        <div class="ci">
+          <div class="ci-ico">📧</div>
+          <div><div class="ci-lbl">Email</div><div class="ci-val"><a href="mailto:hello@merlins.in">hello@merlins.in</a></div></div>
+        </div>
+        <div class="wa-cta">
+          <p>For the fastest response, reach us directly on WhatsApp. We usually reply within minutes!</p>
+          <button class="wa-big-btn" onclick="window.open('https://wa.me/919007372087?text=Hi%20Merlin\'s!%20I%20am%20interested%20in%20your%20products.','_blank')">
+            💬 WhatsApp Us Now
+          </button>
+        </div>
+      </div>
+      <div class="cform">
+        <div class="ff"><label>Your Name</label><input type="text" placeholder="e.g. Priya Dey"/></div>
+        <div class="ff"><label>Phone / Email</label><input type="text" placeholder="Your contact details"/></div>
+        <div class="ff"><label>Subject</label><input type="text" placeholder="Order query / Custom order / Bulk enquiry..."/></div>
+        <div class="ff"><label>Message</label><textarea rows="5" placeholder="Tell us what you're looking for..."></textarea></div>
+        <button class="csub" onclick="alert('Thank you! We will get back to you within 24 hours. You can also reach us on WhatsApp: 90073 72087')">Send Message ✉</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <strong class="fgrad">Merlin's</strong> &nbsp;·&nbsp; <em>We Create Fashion</em> &nbsp;·&nbsp;
+  137/3, Shibpur Road, Howrah 711102 &nbsp;·&nbsp;
+  <a href="tel:9007372087" style="color:rgba(255,255,255,.6);text-decoration:none">90073 72087</a> &nbsp;·&nbsp;
+  © 2025 All rights reserved
+</footer>
+
+<script>
+// ───── PRODUCT DATA ─────
+const products = [
+  // T-SHIRTS
+  {id:1,sec:'tshirts',tag:'graphic',name:'Mandala Graphic Tee',cat:'Graphic T-Shirt',emoji:'👕',price:599,old:899,colors:['#7b2ff7','#1a1028','#f8f5ff'],sizes:['XS','S','M','L','XL','XXL'],material:'100% Cotton (180 GSM)',care:'Machine wash cold',badge:'sale',desc:'A bold mandala print tee that fuses ancient Indian geometry with modern streetwear. Soft, breathable cotton fabric designed for all-day comfort. Water-based inks — fade-resistant.',colorNames:'Violet, Black, Off-White',bg:'linear-gradient(145deg,#c9a4e8 0%,#7b2ff7 100%)',featured:true},
+  {id:2,sec:'tshirts',tag:'plain',name:'Classic Solid Tee — Sky',cat:'Plain T-Shirt',emoji:'👕',price:449,old:null,colors:['#00b4d8','#7b2ff7','#e63946','#f4a832'],sizes:['S','M','L','XL','XXL'],material:'100% Cotton (160 GSM)',care:'Machine wash cold',badge:'new',desc:'Your everyday essential. Perfectly cut with a relaxed fit in rich, fade-resistant colours. Pairs beautifully with ethnic bottoms or casual denims.',colorNames:'Sky, Violet, Red, Yellow',bg:'linear-gradient(145deg,#80d0e8 0%,#00b4d8 100%)',featured:true},
+  {id:3,sec:'tshirts',tag:'printed',name:'Block Print Fusion Tee',cat:'Printed T-Shirt',emoji:'👕',price:699,old:999,colors:['#2d4a3e','#7b2ff7','#1a1028'],sizes:['S','M','L','XL'],material:'Cotton-Linen Blend (170 GSM)',care:'Hand wash recommended',badge:'sale',desc:'Inspired by Rajasthani block printing traditions. Traditional motifs hand-stamped onto breathable cotton-linen — ethnic charm in a casual format.',colorNames:'Forest, Violet, Charcoal',bg:'linear-gradient(145deg,#8ab5a0 0%,#2d4a3e 100%)',featured:false},
+  {id:4,sec:'tshirts',tag:'graphic',name:'Peacock Art Tee',cat:'Graphic T-Shirt',emoji:'👕',price:749,old:null,colors:['#7b2ff7','#1a1028','#00b4d8'],sizes:['XS','S','M','L','XL'],material:'100% Premium Cotton (200 GSM)',care:'Machine wash cold, inside out',badge:'new',desc:'Stunning hand-drawn peacock graphic printed in water-based inks on thick premium fabric. Structured fit. Unisex design that works for everyone.',colorNames:'Violet, Black, Sky',bg:'linear-gradient(145deg,#9b80c8 0%,#3b1fa0 100%)',featured:false},
+
+  // ETHNIC
+  {id:5,sec:'ethnic',tag:'saree',name:'Banarasi Silk Saree',cat:'Saree',emoji:'🥻',price:5999,old:8500,colors:['#c0394b','#c9943a','#2d4a3e','#6b1e2a'],sizes:['Free Size (5.5m)'],material:'Pure Banarasi Silk with Zari work',care:'Dry clean only',badge:'sale',desc:'A timeless masterpiece woven in the ancient looms of Varanasi. Intricate zari jaal work with a rich pallu. Perfect for weddings, pujas, and festivals.',colorNames:'Red, Gold, Emerald, Maroon',bg:'linear-gradient(145deg,#e8a0a8 0%,#8b1e2a 100%)',featured:true},
+  {id:6,sec:'ethnic',tag:'kurta',name:'Anarkali Kurta Set',cat:'Kurta Set',emoji:'👗',price:2499,old:null,colors:['#c9943a','#7b2ff7','#2d4a3e'],sizes:['XS','S','M','L','XL','XXL'],material:'Art Silk with Georgette dupatta',care:'Gentle machine wash',badge:'new',desc:'Elegantly flared anarkali cut with intricate embroidery at the neckline and hemline. Comes with a matching Georgette dupatta and palazzo pants.',colorNames:'Gold, Violet, Emerald',bg:'linear-gradient(145deg,#f0d090 0%,#c9943a 100%)',featured:true},
+  {id:7,sec:'ethnic',tag:'lehenga',name:'Bridal Lehenga Choli',cat:'Lehenga',emoji:'👘',price:12999,old:18000,colors:['#c0394b','#c9943a','#6b1e2a'],sizes:['S','M','L','XL','Custom'],material:'Velvet lehenga with silk blouse',care:'Dry clean only',badge:'sale',desc:'A showstopping bridal lehenga with hand-embroidered mirror work and resham thread embroidery. Velvet lehenga paired with silk blouse and net dupatta — your dream wedding look.',colorNames:'Bridal Red, Gold, Maroon',bg:'linear-gradient(145deg,#d4956a 0%,#8b1e2a 100%)',featured:false},
+  {id:8,sec:'ethnic',tag:'salwar',name:'Punjabi Phulkari Suit',cat:'Salwar Suit',emoji:'👚',price:1899,old:null,colors:['#e8722a','#c0394b','#2d4a3e','#c9943a'],sizes:['S','M','L','XL','XXL'],material:'Cotton with Phulkari embroidery',care:'Hand wash cold',badge:'new',desc:'Vibrant Phulkari embroidery on pure cotton. Colourful threadwork done by local karigars celebrating traditional craft. Festive everyday wear.',colorNames:'Saffron, Rose, Green, Gold',bg:'linear-gradient(145deg,#f0b870 0%,#e8722a 100%)',featured:false},
+
+  // JEWELLERY
+  {id:9,sec:'jewellery',tag:'necklace',name:'Kundan Bridal Necklace Set',cat:'Necklace Set',emoji:'📿',price:3499,old:4999,colors:['#c9943a','#c0394b'],sizes:['Adjustable'],material:'Gold-plated brass with Kundan stones',care:'Wipe with soft cloth, avoid water',badge:'sale',desc:'Stunning Kundan necklace set with hand-set stones and meenakari enamel work. Includes matching earrings and maang tikka for a complete bridal look.',colorNames:'Gold, Red Meenakari',bg:'linear-gradient(145deg,#f0d090 0%,#c9943a 100%)',featured:true},
+  {id:10,sec:'jewellery',tag:'earring',name:'Peacock Jhumka Earrings',cat:'Earrings',emoji:'💎',price:899,old:null,colors:['#c9943a','#2d4a3e','#c0394b'],sizes:['One Size'],material:'Brass with enamel work',care:'Store in pouch, avoid moisture',badge:'new',desc:'Traditional bell-shaped jhumka earrings with hand-painted peacock enamel motifs. Lightweight yet statement-making. Perfect for daily wear or festive occasions.',colorNames:'Gold, Emerald, Red',bg:'linear-gradient(145deg,#a8c5b8 0%,#2d4a3e 100%)',featured:true},
+  {id:11,sec:'jewellery',tag:'bangle',name:'Lac Bangles Set (12 pcs)',cat:'Bangles',emoji:'🔮',price:649,old:null,colors:['#c0394b','#e8722a','#c9943a','#2d4a3e'],sizes:['2.2','2.4','2.6','2.8'],material:'Traditional lac with mirror & thread work',care:'Avoid water, store separately',badge:'',desc:'Handcrafted lac bangles from Jaipur artisans, adorned with mirror work and coloured thread. 12 bangles in coordinating shades — a festive essential.',colorNames:'Red, Saffron, Gold, Green',bg:'linear-gradient(145deg,#e8a0a8 0%,#c0394b 100%)',featured:false},
+  {id:12,sec:'jewellery',tag:'necklace',name:'Temple Gold Haar',cat:'Long Necklace',emoji:'✨',price:2199,old:null,colors:['#c9943a'],sizes:['Adjustable'],material:'Gold-plated copper with ruby stones',care:'Wipe with soft cloth',badge:'new',desc:'Inspired by South Indian temple jewellery traditions. Carved deity motifs and deep red ruby-coloured stones set in antique gold polish. A statement heirloom piece.',colorNames:'Antique Gold with Ruby',bg:'linear-gradient(145deg,#f4d090 0%,#b07820 100%)',featured:false},
+];
+
+let cartCount = 0;
+let prevPage = 'home';
+
+function renderCard(p) {
+  const anim = `animation-delay:${Math.random()*0.25}s`;
+  return `<div class="pcard" style="${anim}" onclick="openDetail(${p.id})">
+    <div class="pcard-img" style="background:${p.bg}">
+      <span class="pcard-emoji">${p.emoji}</span>
+      ${p.badge ? `<div class="badge ${p.badge}">${p.badge==='new'?'New':'Sale'}</div>` : ''}
+    </div>
+    <div class="pcard-body">
+      <div class="pcard-cat">${p.cat}</div>
+      <div class="pcard-name">${p.name}</div>
+      <div class="pcard-dots">${p.colors.slice(0,4).map(c=>`<div class="cdot" style="background:${c}"></div>`).join('')}${p.colors.length>4?`<span style="font-size:.68rem;color:var(--light);line-height:13px">+${p.colors.length-4}</span>`:''}</div>
+      <div class="pcard-mat">${p.material}</div>
+      <div class="pcard-foot">
+        <div class="pcard-price">${p.old?`<span class="pcard-old">₹${p.old.toLocaleString()}</span>`:''} ₹${p.price.toLocaleString()}</div>
+        <button class="padd" onclick="event.stopPropagation();addCart()">Add +</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function addCart(fromDetail=false) {
+  cartCount++;
+  document.getElementById('cart-btn').textContent = `🛍 Cart (${cartCount})`;
+}
+
+function openDetail(id) {
+  const p = products.find(x=>x.id===id);
+  prevPage = document.querySelector('.page.active').id.replace('page-','');
+  const save = p.old ? `<span class="dsave">Save ₹${(p.old-p.price).toLocaleString()}</span>` : '';
+  const oldp = p.old ? `<span class="dold">₹${p.old.toLocaleString()}</span>` : '';
+  const waMsg = encodeURIComponent(`Hi Merlin's! I'm interested in "${p.name}" (₹${p.price.toLocaleString()}). Please share availability.`);
+
+  document.getElementById('detail-content').innerHTML = `
+    <div>
+      <div class="dmain-img" style="background:${p.bg}">
+        <span style="font-size:9rem;filter:drop-shadow(0 4px 20px rgba(0,0,0,.2))">${p.emoji}</span>
+        ${p.badge?`<div class="badge ${p.badge}" style="position:absolute;top:14px;left:14px">${p.badge==='new'?'New':'Sale'}</div>`:''}
+      </div>
+    </div>
+    <div>
+      <div class="dcat">${p.cat}</div>
+      <div class="dname">${p.name}</div>
+      <div class="dprice-row">
+        <div class="dprice">₹${p.price.toLocaleString()}</div>
+        ${oldp} ${save}
+      </div>
+      <div class="ddesc">${p.desc}</div>
+      <div class="spec-grid">
+        <div class="spec-box"><div class="spec-lbl">Material</div><div class="spec-val">${p.material}</div></div>
+        <div class="spec-box"><div class="spec-lbl">Care</div><div class="spec-val">${p.care}</div></div>
+        <div class="spec-box"><div class="spec-lbl">Available Colours</div><div class="spec-val">${p.colorNames}</div></div>
+        <div class="spec-box"><div class="spec-lbl">Category</div><div class="spec-val">${p.cat}</div></div>
+      </div>
+      <div class="opt-label">Choose Colour</div>
+      <div class="color-row">${p.colors.map((c,i)=>`<div class="copt ${i===0?'sel':''}" style="background:${c}" onclick="selColor(this)"></div>`).join('')}</div>
+      <div class="opt-label">Choose Size</div>
+      <div class="size-row">${p.sizes.map((s,i)=>`<button class="szbtn ${i===0?'sel':''}" onclick="selSize(this)">${s}</button>`).join('')}</div>
+      <button class="d-add-btn" onclick="addCart(true);this.textContent='✓ Added to Cart!';setTimeout(()=>this.textContent='Add to Cart',2000)">Add to Cart</button>
+      <button class="d-wa-btn" onclick="window.open('https://wa.me/919007372087?text=${waMsg}','_blank')">💬 Order via WhatsApp</button>
+    </div>`;
+  document.getElementById('back-btn').onclick = () => showPage(prevPage);
+  showPage('detail');
+}
+
+function selColor(el) { el.closest('.color-row').querySelectorAll('.copt').forEach(e=>e.classList.remove('sel')); el.classList.add('sel'); }
+function selSize(el)  { el.closest('.size-row').querySelectorAll('.szbtn').forEach(e=>e.classList.remove('sel')); el.classList.add('sel'); }
+
+function showPage(name, btn) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  if(btn) { document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+  else if(name!=='detail') {
+    document.querySelectorAll('nav button').forEach(b=>{
+      b.classList.remove('active');
+      if(b.getAttribute('onclick')&&b.getAttribute('onclick').includes("'"+name+"'")) b.classList.add('active');
+    });
+  }
+  window.scrollTo(0,0);
+}
+
+function filter(sec, tag, btn) {
+  btn.closest('.filter-bar').querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  const list = tag==='all' ? products.filter(p=>p.sec===sec) : products.filter(p=>p.sec===sec&&p.tag===tag);
+  document.getElementById(sec+'-grid').innerHTML = list.map(renderCard).join('');
+}
+
+// Init
+document.getElementById('featured-grid').innerHTML = products.filter(p=>p.featured).map(renderCard).join('');
+['tshirts','ethnic','jewellery'].forEach(s=>{
+  document.getElementById(s+'-grid').innerHTML = products.filter(p=>p.sec===s).map(renderCard).join('');
+});
+</script>
+</body>
+</html>
